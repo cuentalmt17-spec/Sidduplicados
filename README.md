@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon.png" alt="Sidduplicados" width="240" style="border-radius: 36px;" />
+<img src="app/src/main/res/drawable/icon.png" alt="Sidduplicados" width="240" style="border-radius: 36px;" />
 
 <h1>Sidduplicados</h1>
 
