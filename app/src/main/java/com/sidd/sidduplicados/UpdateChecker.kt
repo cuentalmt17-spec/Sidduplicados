@@ -19,7 +19,6 @@ import org.json.JSONObject
 import java.net.URL
 
 private const val VERSION_URL = "https://raw.githubusercontent.com/cuentalmt17-spec/Sidduplicados/main/version.json"
-private const val APK_URL = "https://github.com/cuentalmt17-spec/Sidduplicados/releases/latest/download/Sidduplicados.apk"
 private const val CURRENT_VERSION_CODE = 2
 
 @Composable
@@ -28,6 +27,7 @@ fun UpdateButton() {
     val scope = rememberCoroutineScope()
     var latestCode by remember { mutableIntStateOf(CURRENT_VERSION_CODE) }
     var latestName by remember { mutableStateOf("1.0.1") }
+    var latestApkUrl by remember { mutableStateOf("https://github.com/cuentalmt17-spec/Sidduplicados/releases/latest/download/Sidduplicados.apk") }
     var checking by remember { mutableStateOf(false) }
     var downloading by remember { mutableStateOf(false) }
 
@@ -40,6 +40,7 @@ fun UpdateButton() {
         val data = JSONObject(json)
         latestCode = data.getInt("versionCode")
         latestName = data.getString("versionName")
+        latestApkUrl = data.optString("apkUrl", latestApkUrl)
         latestCode > CURRENT_VERSION_CODE
     }
 
@@ -51,7 +52,7 @@ fun UpdateButton() {
                 try {
                     val available = checkUpdate()
                     if (available) {
-                        val request = DownloadManager.Request(Uri.parse(APK_URL))
+                        val request = DownloadManager.Request(Uri.parse(latestApkUrl))
                             .setTitle("Sidduplicados $latestName")
                             .setDescription("Descargando actualización")
                             .setMimeType("application/vnd.android.package-archive")
