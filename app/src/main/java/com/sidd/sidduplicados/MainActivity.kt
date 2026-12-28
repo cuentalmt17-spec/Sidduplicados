@@ -514,7 +514,7 @@ fun ManualTab(
                     onClick = onDeleteSelected,
                     modifier = Modifier.fillMaxWidth().padding(16.dp).height(52.dp),
                     shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.colors(containerColor = DangerRed)
+                    colors = ButtonDefaults.buttonColors(containerColor = DangerRed)
                 ) {
                     Icon(Icons.Default.Delete, null, tint = Color.White)
                     Spacer(modifier = Modifier.width(8.dp))
