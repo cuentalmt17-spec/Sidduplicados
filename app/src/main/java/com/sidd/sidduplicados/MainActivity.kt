@@ -272,6 +272,7 @@ fun MainDashboard() {
                         fontSize = 12.sp
                     )
                 }
+                UpdateButton()
             }
         },
         bottomBar = {
