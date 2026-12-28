@@ -24,7 +24,7 @@ android {
             }
             storeType = "PKCS12"
             storePassword = System.getenv("RELEASE_STORE_PASSWORD")
-            keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+            keyAlias = "sidd_duplicados_key"
             keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
         }
     }
