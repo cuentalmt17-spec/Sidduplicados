@@ -41,11 +41,9 @@ jobs:
       - name: Build signed release APK
         env:
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
           test -n "$RELEASE_STORE_PASSWORD" || (echo "Falta RELEASE_STORE_PASSWORD" && exit 1)
-          test -n "$RELEASE_KEY_ALIAS" || (echo "Falta RELEASE_KEY_ALIAS" && exit 1)
           test -n "$RELEASE_KEY_PASSWORD" || (echo "Falta RELEASE_KEY_PASSWORD" && exit 1)
           gradle :app:assembleRelease --no-daemon
           mkdir -p release
